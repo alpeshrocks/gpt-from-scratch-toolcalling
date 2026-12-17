@@ -1,0 +1,182 @@
+{
+  "run_id": "lora-unconstrained",
+  "suite": "toolcall",
+  "agent": "scratchgpt-lora-unconstrained",
+  "model": "scratchgpt-toolcall",
+  "trials": 1,
+  "tasks": 25,
+  "metrics": {
+    "success_rate": {
+      "mean": 0.24,
+      "ci_low": 0.11496313693401444,
+      "ci_high": 0.4342968335542908,
+      "n": 25
+    },
+    "cost_per_success_usd": {
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n": 6
+    },
+    "steps_per_task": {
+      "mean": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n": 25
+    },
+    "tool_error_rate": {
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.17587922364665765,
+      "n": 18
+    },
+    "latency_ms": {
+      "p50": 64.89379098638892,
+      "p90": 116.08915019314736,
+      "p99": 193.51902695139887
+    }
+  },
+  "extra_metrics": {
+    "correct_arguments": {
+      "mean": 0.24,
+      "ci_low": 0.08,
+      "ci_high": 0.4,
+      "n": 25
+    },
+    "correct_tool": {
+      "mean": 0.72,
+      "ci_low": 0.56,
+      "ci_high": 0.88,
+      "n": 25
+    },
+    "valid_json": {
+      "mean": 0.72,
+      "ci_low": 0.52,
+      "ci_high": 0.88,
+      "n": 25
+    }
+  },
+  "by_category": {
+    "add_todo": {
+      "success_rate": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.7934506856227626,
+        "n": 1
+      }
+    },
+    "calculate": {
+      "success_rate": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.7934506856227626,
+        "n": 1
+      }
+    },
+    "convert_currency": {
+      "success_rate": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.6576197724933469,
+        "n": 2
+      }
+    },
+    "get_weather": {
+      "success_rate": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.5614970317550454,
+        "n": 3
+      }
+    },
+    "list_files": {
+      "success_rate": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.6576197724933469,
+        "n": 2
+      }
+    },
+    "play_music": {
+      "success_rate": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.7934506856227626,
+        "n": 1
+      }
+    },
+    "read_file": {
+      "success_rate": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.5614970317550454,
+        "n": 3
+      }
+    },
+    "search_flights": {
+      "success_rate": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.6576197724933469,
+        "n": 2
+      }
+    },
+    "set_thermostat": {
+      "success_rate": {
+        "mean": 0.6666666666666666,
+        "ci_low": 0.2076596008020477,
+        "ci_high": 0.9385080552796037,
+        "n": 3
+      }
+    },
+    "set_timer": {
+      "success_rate": {
+        "mean": 1.0,
+        "ci_low": 0.20654931437723745,
+        "ci_high": 1.0,
+        "n": 1
+      }
+    },
+    "toggle_light": {
+      "success_rate": {
+        "mean": 0.75,
+        "ci_low": 0.30064184258240184,
+        "ci_high": 0.9544127391902995,
+        "n": 4
+      }
+    },
+    "translate": {
+      "success_rate": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.6576197724933469,
+        "n": 2
+      }
+    }
+  },
+  "counts": {
+    "expected": 25,
+    "completed": 25,
+    "passed": 6,
+    "failed": 19,
+    "errored": 0
+  },
+  "usage": {
+    "input_tokens": 556,
+    "output_tokens": 454,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "cost_usd": 0.0
+  },
+  "failure_taxonomy": {
+    "incorrect_result": 19
+  },
+  "stop_reasons": {
+    "completed": 25
+  },
+  "unpriced_models": [
+    "scratchgpt-toolcall"
+  ],
+  "seed": 0,
+  "harness_version": "0.1.0"
+}

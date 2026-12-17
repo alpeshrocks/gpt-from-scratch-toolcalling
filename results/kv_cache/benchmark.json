@@ -1,0 +1,54 @@
+{
+  "hardware": {
+    "machine": "arm64",
+    "system": "Darwin 25.6.0",
+    "processor": "arm",
+    "python": "3.12.11",
+    "torch": "2.15.0",
+    "device": "cpu",
+    "threads": 4,
+    "load_average_1m": 38.4
+  },
+  "parameters": 3443136,
+  "block_size": 256,
+  "decoding": "greedy",
+  "statistic": "median of 5 alternating runs after one warm-up",
+  "rows": [
+    {
+      "prompt_tokens": 9,
+      "new_tokens": 32,
+      "repeats": 5,
+      "cached_tokens_per_s": 213.7578806697833,
+      "uncached_tokens_per_s": 116.62432692312713,
+      "speedup": 1.8328755784432669,
+      "same_output": true
+    },
+    {
+      "prompt_tokens": 9,
+      "new_tokens": 64,
+      "repeats": 5,
+      "cached_tokens_per_s": 190.73966383008295,
+      "uncached_tokens_per_s": 105.76231812194195,
+      "speedup": 1.803474689446233,
+      "same_output": true
+    },
+    {
+      "prompt_tokens": 9,
+      "new_tokens": 128,
+      "repeats": 5,
+      "cached_tokens_per_s": 255.79540666510883,
+      "uncached_tokens_per_s": 76.51977311259367,
+      "speedup": 3.342866768419755,
+      "same_output": true
+    },
+    {
+      "prompt_tokens": 9,
+      "new_tokens": 224,
+      "repeats": 5,
+      "cached_tokens_per_s": 222.61167294834598,
+      "uncached_tokens_per_s": 51.026434800629715,
+      "speedup": 4.362673461670082,
+      "same_output": true
+    }
+  ]
+}

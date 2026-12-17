@@ -1,0 +1,23 @@
+== 1. One request through the sibling provider (its six real tool schemas) ==
+tools offered: read_file, search, list_dir, edit_file, write_file, run_command
+user: Read src/main.py for me.
+stop: TOOL_USE
+tool calls: [{"name": "read_file", "arguments": {"path": "src/main.py"}, "parse_error": null}]
+usage: 33 prompt tokens, 17 completion tokens
+
+== 2. The sibling agent loop on a one-line task ==
+task: Read src/main.py for me.
+
+[Session: permission mode read-only; verification command: none detected; say what you ran instead]
+-- step 1: 87 prompt tokens, 22 output tokens
+> list_dir() [ok]
+    ./
+      src/
+-- step 2: 108 prompt tokens, 64 output tokens
+assistant: 
+name":"read_file","arguments":{"path":"lightaasta.txt{"name":"read_file","arguments":{"path":"src/.t
+xt{"name":"read_file","arguments":{"path":"src/.txt{"name":"read_file","arguments":{"path":"src/.txt
+{"name":"
+[outcome] run ended: completed (verification: skipped)
+session <id>: completed, 2 steps, 281 tokens, 0 USD (unpriced model), verification
+skipped

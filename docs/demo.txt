@@ -1,0 +1,39 @@
+Using the fine-tuned model from `make results`: runs/toolcall/full.pt
+Model: 3,443,136 parameters, vocabulary 4,096.
+
+== 1. Free versus schema-constrained decoding (greedy) ==
+
+request       Set a timer for 25 minutes.
+unconstrained {"name":"set_timer","arguments":{"minutes":25}}   [schema-valid: True]
+constrained   {"name":"set_timer","arguments":{"minutes":25}}   [schema-valid: True by construction]
+
+request       Turn off the light in the kitchen.
+unconstrained {"name":"toggle_light","arguments":{"room":"kitchen","on":false}}   [schema-valid: True]
+constrained   {"name":"toggle_light","arguments":{"room":"kitchen","on":false}}   [schema-valid: True by construction]
+
+== 2. Agent loop over the OpenAI-compatible endpoint ==
+Server listening at http://127.0.0.1:54345/v1
+GET /v1/models -> ['scratchgpt']
+
+USER       Set a timer for 25 minutes.
+MODEL      tool_call set_timer({"minutes": 25})
+TOOL       {"status":"ok"}
+MODEL      The set_timer call succeeded.
+
+USER       Turn off the light in the kitchen.
+MODEL      tool_call toggle_light({"room": "kitchen", "on": false})
+TOOL       {"status":"ok"}
+MODEL      The toggle_light call succeeded.
+
+USER       Read docs/plan.md for me.
+MODEL      tool_call read_file({"path": "docs/plan.md"})
+TOOL       {"status":"error","reason":"not found"}
+MODEL      The read_file call failed: not found.
+
+USER       Open the file src/main.py.
+MODEL      tool_call read_file({"path": "src/main.py"})
+TOOL       {"status":"ok"}
+MODEL      The read_file call succeeded.
+
+Tool executions recorded by the toolbox: 4
+Demo finished.

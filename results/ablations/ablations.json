@@ -1,0 +1,95 @@
+{
+  "settings": {
+    "steps": 300,
+    "batch_size": 32,
+    "block_size": 128,
+    "learning_rate": 0.002,
+    "warmup_steps": 30,
+    "eval_batches": 40,
+    "seeds": [
+      0,
+      1
+    ],
+    "device": "mps"
+  },
+  "hardware": {
+    "machine": "arm64",
+    "system": "Darwin 25.6.0",
+    "processor": "arm",
+    "python": "3.12.11",
+    "torch": "2.15.0",
+    "device": "mps",
+    "threads": 4
+  },
+  "noise_level": 0.03311014771461496,
+  "rows": [
+    {
+      "variant": "rotary + RMSNorm (baseline)",
+      "pos": "rotary",
+      "norm": "rmsnorm",
+      "d_model": 128,
+      "n_layer": 4,
+      "n_head": 4,
+      "parameters": 1311872,
+      "val_loss_by_seed": {
+        "0": 3.489644020795822,
+        "1": 3.471481966972351
+      },
+      "val_loss_mean": 3.4805629938840865,
+      "seed_spread": 0.018162053823471247,
+      "train_seconds_mean": 64.4,
+      "delta_vs_baseline": 0.0
+    },
+    {
+      "variant": "learned positions + RMSNorm",
+      "pos": "learned",
+      "norm": "rmsnorm",
+      "d_model": 128,
+      "n_layer": 4,
+      "n_head": 4,
+      "parameters": 1328256,
+      "val_loss_by_seed": {
+        "0": 3.7828011870384217,
+        "1": 3.7496910393238068
+      },
+      "val_loss_mean": 3.766246113181114,
+      "seed_spread": 0.03311014771461496,
+      "train_seconds_mean": 54.8,
+      "delta_vs_baseline": 0.2856831192970275
+    },
+    {
+      "variant": "rotary + LayerNorm",
+      "pos": "rotary",
+      "norm": "layernorm",
+      "d_model": 128,
+      "n_layer": 4,
+      "n_head": 4,
+      "parameters": 1313024,
+      "val_loss_by_seed": {
+        "0": 3.479139107465744,
+        "1": 3.4539195239543914
+      },
+      "val_loss_mean": 3.4665293157100674,
+      "seed_spread": 0.02521958351135245,
+      "train_seconds_mean": 49.7,
+      "delta_vs_baseline": -0.014033678174019126
+    },
+    {
+      "variant": "smaller model, rotary + RMSNorm",
+      "pos": "rotary",
+      "norm": "rmsnorm",
+      "d_model": 64,
+      "n_layer": 2,
+      "n_head": 2,
+      "parameters": 360768,
+      "val_loss_by_seed": {
+        "0": 3.950461155176163,
+        "1": 3.9586682498455046
+      },
+      "val_loss_mean": 3.954564702510834,
+      "seed_spread": 0.008207094669341775,
+      "train_seconds_mean": 16.5,
+      "delta_vs_baseline": 0.4740017086267474
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "hardware": {
+    "machine": "arm64",
+    "system": "Darwin 25.6.0",
+    "processor": "arm",
+    "python": "3.12.11",
+    "torch": "2.15.0",
+    "device": "cpu",
+    "threads": 4,
+    "load_average_1m": 74.8
+  },
+  "parameters": 3443136,
+  "evaluation": "40 fixed batches of 16 x 256 validation tokens",
+  "speed": "greedy with the cache, 128 new tokens, median of 5 interleaved rounds",
+  "note": "weights are expanded to float32 at load time, so every row runs the same kernels and differences in tokens per second are measurement noise; the float32 file also stores the tied matrix twice",
+  "rows": [
+    {
+      "variant": "float32 (reference)",
+      "bits": 32,
+      "weight_bytes": 13772544,
+      "file_bytes": 13785053,
+      "compression": 1.0,
+      "val_loss": 2.175577160716057,
+      "val_loss_delta": 0.0,
+      "perplexity": 8.8072668640054,
+      "tokens_per_s": 208.9273599901612
+    },
+    {
+      "variant": "8-bit, per-row min-max",
+      "bits": 8,
+      "weight_bytes": 3566336,
+      "file_bytes": 3586369,
+      "compression": 3.861818964898428,
+      "val_loss": 2.175719791650772,
+      "val_loss_delta": 0.00014263093471500454,
+      "perplexity": 8.808523142300443,
+      "tokens_per_s": 186.62467297158764
+    },
+    {
+      "variant": "4-bit, per-row min-max",
+      "bits": 4,
+      "weight_bytes": 1846016,
+      "file_bytes": 1865921,
+      "compression": 7.460685064484815,
+      "val_loss": 2.2041802495718,
+      "val_loss_delta": 0.028603088855743142,
+      "perplexity": 9.062819271979846,
+      "tokens_per_s": 221.3801482477918
+    },
+    {
+      "variant": "4-bit, per-row clip search",
+      "bits": 4,
+      "weight_bytes": 1846016,
+      "file_bytes": 1872023,
+      "compression": 7.460685064484815,
+      "val_loss": 2.197317826747894,
+      "val_loss_delta": 0.021740666031837108,
+      "perplexity": 9.000839283835827,
+      "tokens_per_s": 211.38482011162483
+    }
+  ]
+}
