@@ -1,0 +1,23 @@
+id: toolcall-009
+category: translate
+instruction: Say good morning in dutch.
+grader:
+  type: programmatic
+  config:
+    check: scratchgpt.evals_adapter:check_tool_call
+    expected:
+      name: translate
+      arguments:
+        text: good morning
+        language: dutch
+budget:
+  max_steps: 1
+  max_tokens: 1024
+  max_seconds: 60.0
+metadata:
+  tools:
+  - search_flights
+  - convert_currency
+  - set_thermostat
+  - translate
+  - list_files

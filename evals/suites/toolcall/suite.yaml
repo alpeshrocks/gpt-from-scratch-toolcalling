@@ -1,0 +1,9 @@
+name: toolcall
+description: Single-step tool calling on a closed universe of twelve synthetic tools.
+  Each task offers three to five tools and is graded by exact match on the tool name
+  and arguments.
+budget:
+  max_steps: 1
+  max_tokens: 1024
+  max_seconds: 60.0
+trials: 1

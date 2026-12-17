@@ -1,0 +1,20 @@
+id: toolcall-014
+category: read_file
+instruction: Read data/config.txt for me.
+grader:
+  type: programmatic
+  config:
+    check: scratchgpt.evals_adapter:check_tool_call
+    expected:
+      name: read_file
+      arguments:
+        path: data/config.txt
+budget:
+  max_steps: 1
+  max_tokens: 1024
+  max_seconds: 60.0
+metadata:
+  tools:
+  - translate
+  - add_todo
+  - read_file

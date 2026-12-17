@@ -1,0 +1,22 @@
+id: toolcall-019
+category: list_files
+instruction: List everything under notes including subfolders.
+grader:
+  type: programmatic
+  config:
+    check: scratchgpt.evals_adapter:check_tool_call
+    expected:
+      name: list_files
+      arguments:
+        directory: notes
+        recursive: true
+budget:
+  max_steps: 1
+  max_tokens: 1024
+  max_seconds: 60.0
+metadata:
+  tools:
+  - list_files
+  - set_timer
+  - play_music
+  - search_flights

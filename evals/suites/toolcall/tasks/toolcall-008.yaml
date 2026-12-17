@@ -1,0 +1,24 @@
+id: toolcall-008
+category: convert_currency
+instruction: Change 3719 usd into jpy.
+grader:
+  type: programmatic
+  config:
+    check: scratchgpt.evals_adapter:check_tool_call
+    expected:
+      name: convert_currency
+      arguments:
+        amount: 3719
+        source: usd
+        target: jpy
+budget:
+  max_steps: 1
+  max_tokens: 1024
+  max_seconds: 60.0
+metadata:
+  tools:
+  - convert_currency
+  - calculate
+  - translate
+  - add_todo
+  - read_file

@@ -1,0 +1,22 @@
+id: toolcall-005
+category: list_files
+instruction: What files are in src?
+grader:
+  type: programmatic
+  config:
+    check: scratchgpt.evals_adapter:check_tool_call
+    expected:
+      name: list_files
+      arguments:
+        directory: src
+budget:
+  max_steps: 1
+  max_tokens: 1024
+  max_seconds: 60.0
+metadata:
+  tools:
+  - list_files
+  - play_music
+  - read_file
+  - search_flights
+  - set_thermostat

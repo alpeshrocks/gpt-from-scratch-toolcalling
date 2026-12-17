@@ -1,0 +1,21 @@
+id: toolcall-004
+category: toggle_light
+instruction: Turn off the light in the garage.
+grader:
+  type: programmatic
+  config:
+    check: scratchgpt.evals_adapter:check_tool_call
+    expected:
+      name: toggle_light
+      arguments:
+        room: garage
+        'on': false
+budget:
+  max_steps: 1
+  max_tokens: 1024
+  max_seconds: 60.0
+metadata:
+  tools:
+  - read_file
+  - toggle_light
+  - set_thermostat

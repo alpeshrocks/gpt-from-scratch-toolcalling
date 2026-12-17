@@ -1,0 +1,23 @@
+id: toolcall-018
+category: add_todo
+instruction: 'New medium priority task: water the plants.'
+grader:
+  type: programmatic
+  config:
+    check: scratchgpt.evals_adapter:check_tool_call
+    expected:
+      name: add_todo
+      arguments:
+        title: water the plants
+        priority: medium
+budget:
+  max_steps: 1
+  max_tokens: 1024
+  max_seconds: 60.0
+metadata:
+  tools:
+  - add_todo
+  - get_weather
+  - convert_currency
+  - play_music
+  - translate

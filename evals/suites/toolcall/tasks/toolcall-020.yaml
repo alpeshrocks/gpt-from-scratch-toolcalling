@@ -1,0 +1,23 @@
+id: toolcall-020
+category: calculate
+instruction: What is 960 divided by 681?
+grader:
+  type: programmatic
+  config:
+    check: scratchgpt.evals_adapter:check_tool_call
+    expected:
+      name: calculate
+      arguments:
+        left: 960
+        right: 681
+        operation: divide
+budget:
+  max_steps: 1
+  max_tokens: 1024
+  max_seconds: 60.0
+metadata:
+  tools:
+  - calculate
+  - translate
+  - get_weather
+  - set_thermostat

@@ -1,0 +1,23 @@
+id: toolcall-023
+category: set_thermostat
+instruction: Set the office to 20 degrees.
+grader:
+  type: programmatic
+  config:
+    check: scratchgpt.evals_adapter:check_tool_call
+    expected:
+      name: set_thermostat
+      arguments:
+        room: office
+        temperature: 20
+budget:
+  max_steps: 1
+  max_tokens: 1024
+  max_seconds: 60.0
+metadata:
+  tools:
+  - list_files
+  - play_music
+  - translate
+  - set_thermostat
+  - add_todo

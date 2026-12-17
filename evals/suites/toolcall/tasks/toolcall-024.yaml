@@ -1,0 +1,23 @@
+id: toolcall-024
+category: translate
+instruction: Say good night in german.
+grader:
+  type: programmatic
+  config:
+    check: scratchgpt.evals_adapter:check_tool_call
+    expected:
+      name: translate
+      arguments:
+        text: good night
+        language: german
+budget:
+  max_steps: 1
+  max_tokens: 1024
+  max_seconds: 60.0
+metadata:
+  tools:
+  - set_timer
+  - get_weather
+  - set_thermostat
+  - translate
+  - play_music

@@ -1,0 +1,23 @@
+id: toolcall-016
+category: search_flights
+instruction: Search flights Geneva to Boston, 9 travellers.
+grader:
+  type: programmatic
+  config:
+    check: scratchgpt.evals_adapter:check_tool_call
+    expected:
+      name: search_flights
+      arguments:
+        origin: Geneva
+        destination: Boston
+        passengers: 9
+budget:
+  max_steps: 1
+  max_tokens: 1024
+  max_seconds: 60.0
+metadata:
+  tools:
+  - search_flights
+  - add_todo
+  - translate
+  - get_weather

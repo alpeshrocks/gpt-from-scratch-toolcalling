@@ -1,0 +1,21 @@
+id: toolcall-011
+category: toggle_light
+instruction: Turn on the light in the hallway.
+grader:
+  type: programmatic
+  config:
+    check: scratchgpt.evals_adapter:check_tool_call
+    expected:
+      name: toggle_light
+      arguments:
+        room: hallway
+        'on': true
+budget:
+  max_steps: 1
+  max_tokens: 1024
+  max_seconds: 60.0
+metadata:
+  tools:
+  - set_thermostat
+  - add_todo
+  - toggle_light

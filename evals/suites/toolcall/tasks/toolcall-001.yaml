@@ -1,0 +1,23 @@
+id: toolcall-001
+category: convert_currency
+instruction: Change 1034 inr into eur.
+grader:
+  type: programmatic
+  config:
+    check: scratchgpt.evals_adapter:check_tool_call
+    expected:
+      name: convert_currency
+      arguments:
+        amount: 1034
+        source: inr
+        target: eur
+budget:
+  max_steps: 1
+  max_tokens: 1024
+  max_seconds: 60.0
+metadata:
+  tools:
+  - list_files
+  - calculate
+  - convert_currency
+  - set_thermostat

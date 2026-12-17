@@ -1,0 +1,23 @@
+id: toolcall-025
+category: play_music
+instruction: Play some techno at volume 9.
+grader:
+  type: programmatic
+  config:
+    check: scratchgpt.evals_adapter:check_tool_call
+    expected:
+      name: play_music
+      arguments:
+        genre: techno
+        volume: 9
+budget:
+  max_steps: 1
+  max_tokens: 1024
+  max_seconds: 60.0
+metadata:
+  tools:
+  - translate
+  - play_music
+  - set_timer
+  - add_todo
+  - search_flights

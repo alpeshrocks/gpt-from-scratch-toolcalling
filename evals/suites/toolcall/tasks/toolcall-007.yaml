@@ -1,0 +1,23 @@
+id: toolcall-007
+category: toggle_light
+instruction: Please turn the kitchen light on.
+grader:
+  type: programmatic
+  config:
+    check: scratchgpt.evals_adapter:check_tool_call
+    expected:
+      name: toggle_light
+      arguments:
+        room: kitchen
+        'on': true
+budget:
+  max_steps: 1
+  max_tokens: 1024
+  max_seconds: 60.0
+metadata:
+  tools:
+  - get_weather
+  - play_music
+  - read_file
+  - toggle_light
+  - calculate

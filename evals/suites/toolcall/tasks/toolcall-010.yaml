@@ -1,0 +1,23 @@
+id: toolcall-010
+category: search_flights
+instruction: Search flights Prague to Seoul, 6 travellers.
+grader:
+  type: programmatic
+  config:
+    check: scratchgpt.evals_adapter:check_tool_call
+    expected:
+      name: search_flights
+      arguments:
+        origin: Prague
+        destination: Seoul
+        passengers: 6
+budget:
+  max_steps: 1
+  max_tokens: 1024
+  max_seconds: 60.0
+metadata:
+  tools:
+  - translate
+  - search_flights
+  - read_file
+  - get_weather

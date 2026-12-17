@@ -1,0 +1,21 @@
+id: toolcall-012
+category: get_weather
+instruction: I need the weather for Paris in fahrenheit.
+grader:
+  type: programmatic
+  config:
+    check: scratchgpt.evals_adapter:check_tool_call
+    expected:
+      name: get_weather
+      arguments:
+        city: Paris
+        unit: fahrenheit
+budget:
+  max_steps: 1
+  max_tokens: 1024
+  max_seconds: 60.0
+metadata:
+  tools:
+  - play_music
+  - get_weather
+  - convert_currency
