@@ -1,0 +1,45 @@
+name: integration
+
+# The repositories of this portfolio are designed to sit side by side: the optional
+# extras in pyproject.toml resolve sibling folders. This workflow checks out this
+# repository and its siblings (agent-eval-harness) into one workspace under the folder names
+# the lock file expects, then runs the test suite with the tests that go through the
+# real evaluation harness enabled. It needs the sibling repositories to be readable
+# by the workflow token (public, or in the same account with access granted).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: integration-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  harness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: gpt-from-scratch-toolcalling
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/agent-eval-harness
+          path: agent-eval-harness
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: gpt-from-scratch-toolcalling/uv.lock
+      - name: Install with sibling extras
+        working-directory: gpt-from-scratch-toolcalling
+        run: uv sync --frozen --extra tb --extra hf --extra evals
+      - name: Tests through the real harness
+        working-directory: gpt-from-scratch-toolcalling
+        run: uv run --no-sync pytest

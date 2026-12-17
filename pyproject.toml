@@ -1,0 +1,91 @@
+[project]
+name = "scratchgpt"
+version = "0.1.0"
+description = "A GPT written from scratch in plain PyTorch, with hand-written LoRA, quantisation, schema-constrained decoding and an OpenAI-compatible tool-calling server."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "Alpesh Shinde" }]
+dependencies = [
+    "torch>=2.5",
+    "numpy>=2.0",
+    "pydantic>=2.8",
+    "typer>=0.12",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "httpx>=0.27",
+    "matplotlib>=3.9",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+data = ["datasets>=3.0"]
+tb = ["tensorboard>=2.17"]
+hf = ["transformers>=4.45"]
+evals = ["agent-eval-harness"]
+
+[project.scripts]
+scratchgpt = "scratchgpt.cli:main"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "hypothesis>=6.115",
+    "jsonschema>=4.23",
+    "types-pyyaml>=6.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scratchgpt"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+agent-eval-harness = { path = "../agent-eval-harness", editable = true }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM", "RUF", "PT", "T20"]
+ignore = ["N812"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/scratchgpt/cli.py" = ["T20", "B008"]
+"src/scratchgpt/cli_experiments.py" = ["T20", "B008"]
+# Tests read better with compound assertions and compact literal tables.
+"tests/*" = ["PT018", "E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["agent_evals", "agent_evals.*", "datasets", "datasets.*", "transformers", "transformers.*", "matplotlib", "matplotlib.*", "torch.utils.tensorboard", "torch.utils.tensorboard.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "network: needs internet access",
+    "docker: needs a running Docker daemon",
+    "integration: needs the sibling agent-eval-harness repository",
+    "slow: longer-running training test",
+]
+filterwarnings = ["ignore::DeprecationWarning"]
