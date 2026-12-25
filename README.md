@@ -1,7 +1,7 @@
 # scratchgpt
 
 <!-- badges -->
-[![ci](https://github.com/alpeshrocks/gpt-from-scratch-toolcalling/actions/workflows/ci.yml/badge.svg)](https://github.com/alpeshrocks/gpt-from-scratch-toolcalling/actions/workflows/ci.yml)
+[![ci](https://github.com/alpeshrocks/pytorch-gpt-tool-calling/actions/workflows/ci.yml/badge.svg)](https://github.com/alpeshrocks/pytorch-gpt-tool-calling/actions/workflows/ci.yml)
 ![python](https://img.shields.io/badge/python-3.12-blue)
 ![types](https://img.shields.io/badge/mypy-strict-blue)
 ![lint](https://img.shields.io/badge/lint-ruff-blue)
@@ -396,12 +396,12 @@ the spine. Each stands alone; cloned side by side, they connect.
 | 2 | [coding-agent-from-scratch](https://github.com/alpeshrocks/coding-agent-from-scratch) | Framework-free coding agent: loop, tools, sandbox, compaction |
 | 3 | [fpga-toolchain-mcp](https://github.com/alpeshrocks/fpga-toolchain-mcp) | MCP server for lint, simulation, synthesis and place-and-route |
 | 4 | [durable-agent-orchestrator](https://github.com/alpeshrocks/durable-agent-orchestrator) | Crash-safe multi-agent workflows with human gates |
-| 5 | **gpt-from-scratch-toolcalling** (this repository) | Transformer from scratch plus a tool-calling fine-tune |
-| 6 | [agentic-rag-measured](https://github.com/alpeshrocks/agentic-rag-measured) | Agentic retrieval with a stage-by-stage ablation |
+| 5 | **pytorch-gpt-tool-calling** (this repository) | Transformer from scratch plus a tool-calling fine-tune |
+| 6 | [agentic-rag-ablation-benchmark](https://github.com/alpeshrocks/agentic-rag-ablation-benchmark) | Agentic retrieval with a stage-by-stage ablation |
 | 7 | [agent-memory-system](https://github.com/alpeshrocks/agent-memory-system) | Long-term memory with write, recall and forget policies |
-| 8 | [injection-redteam-guardrails](https://github.com/alpeshrocks/injection-redteam-guardrails) | Prompt-injection evaluation suite and defence matrix |
+| 8 | [prompt-injection-redteam-guardrails](https://github.com/alpeshrocks/prompt-injection-redteam-guardrails) | Prompt-injection evaluation suite and defence matrix |
 
-Overview, master plan and shared engineering standards: [portfolio-profile](https://github.com/alpeshrocks/portfolio-profile).
+Overview, master plan and shared engineering standards: [agentic-ai-portfolio-overview](https://github.com/alpeshrocks/agentic-ai-portfolio-overview).
 
 This repository works on its own: `make setup && make check` needs no sibling. The
 connection to the rest of the system is an optional extra that resolves sibling folders,
