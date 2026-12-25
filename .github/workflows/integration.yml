@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          path: gpt-from-scratch-toolcalling
+          path: pytorch-gpt-tool-calling
       - uses: actions/checkout@v4
         with:
           repository: ${{ github.repository_owner }}/agent-eval-harness
@@ -36,10 +36,10 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
-          cache-dependency-glob: gpt-from-scratch-toolcalling/uv.lock
+          cache-dependency-glob: pytorch-gpt-tool-calling/uv.lock
       - name: Install with sibling extras
-        working-directory: gpt-from-scratch-toolcalling
+        working-directory: pytorch-gpt-tool-calling
         run: uv sync --frozen --extra tb --extra hf --extra evals
       - name: Tests through the real harness
-        working-directory: gpt-from-scratch-toolcalling
+        working-directory: pytorch-gpt-tool-calling
         run: uv run --no-sync pytest

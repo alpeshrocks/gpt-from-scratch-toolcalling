@@ -13,6 +13,7 @@ from torch import Tensor, nn
 from torch.nn import functional as F
 
 from scratchgpt.config import ModelConfig
+from scratchgpt.kv_hooks import KVCompressHook
 from scratchgpt.model.attention import CausalSelfAttention, KVCache, LayerCache
 from scratchgpt.model.norm import make_norm
 
@@ -43,9 +44,13 @@ class Block(nn.Module):
         self.mlp = MLP(config)
 
     def forward(
-        self, x: Tensor, cache: LayerCache | None, offset: int
+        self,
+        x: Tensor,
+        cache: LayerCache | None,
+        offset: int,
+        kv_hook: KVCompressHook | None = None,
     ) -> tuple[Tensor, LayerCache]:
-        attended, new_cache = self.attn(self.norm1(x), cache, offset)
+        attended, new_cache = self.attn(self.norm1(x), cache, offset, kv_hook=kv_hook)
         x = x + attended
         x = x + self.mlp(self.norm2(x))
         return x, new_cache
@@ -88,11 +93,18 @@ class GPT(nn.Module):
     def new_cache(self) -> KVCache:
         return KVCache.empty(self.config.n_layer)
 
-    def forward(self, idx: Tensor, cache: KVCache | None = None) -> Tensor:
+    def forward(
+        self,
+        idx: Tensor,
+        cache: KVCache | None = None,
+        kv_hook: KVCompressHook | None = None,
+    ) -> Tensor:
         """Return logits `[B, T, vocab]` for token ids `[B, T]`.
 
         When `cache` is given, `idx` holds only tokens that the cache has not seen;
-        the cache is extended in place.
+        the cache is extended in place. When `kv_hook` is also provided, each layer
+        compresses its stored keys and values while `cache.length` continues to
+        track the logical sequence offset for positional encoding.
         """
         _, steps = idx.shape
         offset = 0 if cache is None else cache.length
@@ -105,9 +117,10 @@ class GPT(nn.Module):
             positions = torch.arange(offset, offset + steps, device=idx.device)
             x = x + self.pos_emb(positions)
         x = self.drop(x)
+        active_hook = kv_hook if cache is not None else None
         for index, block in enumerate(self.blocks):
             layer_cache = None if cache is None else cache.layers[index]
-            x, new_layer_cache = block(x, layer_cache, offset)
+            x, new_layer_cache = block(x, layer_cache, offset, kv_hook=active_hook)
             if cache is not None:
                 cache.layers[index] = new_layer_cache
         if cache is not None:
