@@ -415,3 +415,15 @@ uv sync --extra evals
 The `integration` workflow does the same on GitHub: it checks the siblings out side by
 side and runs the tests that go through the real harness. The interface between the
 repositories is frozen in the harness's [CONTRACT.md](https://github.com/alpeshrocks/agent-eval-harness/blob/main/docs/CONTRACT.md).
+
+## Integration branch: modern quantization and KV hooks
+
+This branch adds two standalone extension points with no sibling path dependencies:
+
+- `src/scratchgpt/kv_hooks.py` defines the `KVCompressHook` protocol and two reference
+  implementations (`SlidingWindowHook` and `UniformQuantKVHook`), wired optionally into
+  `CausalSelfAttention.forward`, `Block.forward`, and `GPT.forward` via `kv_hook=None`.
+  This matches the hook interface used by `llm-kv-cache-compression`.
+- `src/scratchgpt/quant_bridge.py` loads `quant-export/v1` weight exports (`manifest.json`
+  and `weights.npz`) produced by `llm-quantization-lab`, applies matching 2D linear weights
+  to a `GPT` model, and compares exported reconstruction MSE against `scratchgpt.quantize`.

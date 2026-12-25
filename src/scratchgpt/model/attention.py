@@ -8,6 +8,7 @@ from torch import Tensor, nn
 from torch.nn import functional as F
 
 from scratchgpt.config import ModelConfig
+from scratchgpt.kv_hooks import KVCompressHook
 from scratchgpt.model.rope import apply_rope, rope_tables
 
 
@@ -62,12 +63,18 @@ class CausalSelfAttention(nn.Module):
         return x.view(batch, steps, self.n_head, self.head_dim).transpose(1, 2)
 
     def forward(
-        self, x: Tensor, cache: LayerCache | None, offset: int
+        self,
+        x: Tensor,
+        cache: LayerCache | None,
+        offset: int,
+        kv_hook: KVCompressHook | None = None,
     ) -> tuple[Tensor, LayerCache]:
         """Attend over `x` (`[B, T, C]`), whose first token sits at position `offset`.
 
         With a cache, `x` holds only the new tokens; their queries attend to the
-        cached keys and to the new keys under the causal mask.
+        cached keys and to the new keys under the causal mask. When `kv_hook` is
+        provided, the concatenated keys and values are compressed before being
+        returned in the new `LayerCache`.
         """
         batch, steps, channels = x.shape
         q, k, v = (self._split_heads(part) for part in self.qkv(x).chunk(3, dim=-1))
@@ -88,4 +95,6 @@ class CausalSelfAttention(nn.Module):
         scores = scores.masked_fill(~mask, float("-inf"))
         weights = self.attn_dropout(F.softmax(scores, dim=-1))
         out = (weights @ v).transpose(1, 2).reshape(batch, steps, channels)
+        if kv_hook is not None:
+            k, v = kv_hook.compress(k, v, weights)
         return self.resid_dropout(self.proj(out)), LayerCache(keys=k, values=v)
